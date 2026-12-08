@@ -285,7 +285,7 @@ footer{background:#e9ebeb}
 <a href="#"><i class="fab fa-instagram"></i></a>
 <a href="#"><i class="fab fa-weixin"></i></a>
 </div>
-<a href="#" class="inquiry-btn">inquiry</a>
+<a href="https://wa.me/8618591976330" class="inquiry-btn" target="_blank" rel="noopener">WhatsApp Andy</a>
 </div>
 </div>
 </div>
@@ -451,13 +451,16 @@ heroSlides[heroIndex].classList.remove('active');
 heroIndex=(heroIndex-1+heroSlides.length)%heroSlides.length;
 heroSlides[heroIndex].classList.add('active');
 }
-document.getElementById('heroNext').addEventListener('click',function(){clearInterval(heroTimer);nextHero();heroTimer=setInterval(nextHero,5000);});
-document.getElementById('heroPrev').addEventListener('click',function(){clearInterval(heroTimer);prevHero();heroTimer=setInterval(nextHero,5000);});
+if(!heroSlides.length){clearInterval(heroTimer);}
+var heroNext=document.getElementById('heroNext'),heroPrev=document.getElementById('heroPrev');
+if(heroNext)heroNext.addEventListener('click',function(){clearInterval(heroTimer);nextHero();heroTimer=setInterval(nextHero,5000);});
+if(heroPrev)heroPrev.addEventListener('click',function(){clearInterval(heroTimer);prevHero();heroTimer=setInterval(nextHero,5000);});
 
 // Product switcher
 function initProduct(mainId,thumbsId){
 var main=document.getElementById(mainId);
 var thumbs=document.getElementById(thumbsId);
+if(!main||!thumbs)return;
 var items=main.querySelectorAll('.product-item');
 var thumbsItems=thumbs.querySelectorAll('.thumbs-item');
 function show(i){
@@ -490,7 +493,7 @@ if(li.querySelector('.dropdown')){e.preventDefault();li.classList.toggle('active
 document.querySelectorAll('.dropdown>li').forEach(function(li){
 li.addEventListener('click',function(e){
 if(window.innerWidth<=1024){
-if(li.querySelector('.dropdown-sub')){e.preventDefault();li.classList.toggle('active');}
+if(li.querySelector('.dropdown-sub')&&!e.target.closest('.dropdown-sub')){e.preventDefault();li.classList.toggle('active');}
 }
 });
 });
@@ -504,26 +507,17 @@ else{floatTop.classList.remove('visible');}
 floatTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
 // Slide down
-document.querySelector('.slide-down').addEventListener('click',function(){
+var slideDown=document.querySelector('.slide-down');
+if(slideDown)slideDown.addEventListener('click',function(){
 document.querySelector('#shacman-trucks').scrollIntoView({behavior:'smooth'});
-});
-
-// Form submit
-document.getElementById('quoteForm').addEventListener('submit',function(e){
-e.preventDefault();
-var btn=e.target.querySelector('.btn-submit');
-btn.textContent='Sending...';
-setTimeout(function(){
-btn.textContent='Sent Successfully!';
-btn.style.background='#28a745';
-setTimeout(function(){btn.textContent='Sending';btn.style.background='';e.target.reset();},2500);
-},1000);
 });
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
 anchor.addEventListener('click',function(e){
-var target=document.querySelector(this.getAttribute('href'));
+var href=this.getAttribute('href');
+if(href==='#')return;
+var target=document.querySelector(href);
 if(target&&window.innerWidth>1024){e.preventDefault();target.scrollIntoView({behavior:'smooth'});}
 });
 });
