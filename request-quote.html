@@ -102,6 +102,24 @@ footer a{color:#8fd0ff}
 </main>
 <footer><div class="wrap">Andy · Sales Manager · SHAANI XI FENGHAN TRADING CO.,LTD · <a href="mailto:sales@shacmantruck-export.com">sales@shacmantruck-export.com</a> · <a href="https://wa.me/8618591976330">WhatsApp +86 185 9197 6330</a></div></footer>
 <script>
+// Keep product context when buyers arrive from an existing product or guide link.
+var params=new URLSearchParams(location.search);
+var model=(params.get('model')||'').trim().slice(0,160);
+var requestedType=(params.get('truck_type')||'').trim().toLowerCase();
+var notes=document.getElementById('notes');
+if(model){
+  notes.value='Preferred model: '+model;
+  var brand=document.getElementById('brand');
+  if(/sagmoto/i.test(model))brand.value='SAGMOTO';
+  else if(/shacman/i.test(model))brand.value='SHACMAN';
+}
+var truck=document.getElementById('truck');
+if(requestedType){
+  Array.from(truck.options).some(function(option){
+    if(option.value && option.value.toLowerCase().indexOf(requestedType)===0){truck.value=option.value;return true;}
+    return false;
+  });
+}
 document.getElementById('quoteForm').addEventListener('submit',function(e){
   e.preventDefault();
   var v=function(id){return document.getElementById(id).value.trim()||'Not specified'};
@@ -116,7 +134,7 @@ document.getElementById('quoteForm').addEventListener('submit',function(e){
     'Driving side: '+v('side'),
     'Emission standard: '+v('standard'),
     'Other requirements: '+v('notes'),
-    'Source: '+location.href
+    'Enquiry page: '+location.origin+location.pathname
   ].join('\n');
   window.open('https://wa.me/8618591976330?text='+encodeURIComponent(message),'_blank','noopener');
 });
